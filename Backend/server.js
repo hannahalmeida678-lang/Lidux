@@ -12,6 +12,10 @@ app.use(express.json());
 
 app.use('/jogos', jogosRoutes);
 
+app.use((req, res) => {
+  res.status(404).json({ erro: 'Rota não encontrada' });
+});
+
 const PORT = process.env.PORT || 3000;
 
 conectarBanco()

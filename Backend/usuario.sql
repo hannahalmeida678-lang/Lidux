@@ -1,7 +1,0 @@
-CREATE TABLE usuarios (
-  id SERIAL PRIMARY KEY,
-  nome VARCHAR(50) NOT NULL,
-  email VARCHAR(255) NOT NULL UNIQUE,
-  senha_hash VARCHAR(255) NOT NULL,
-  criado_em TIMESTAMP DEFAULT NOW()
-);

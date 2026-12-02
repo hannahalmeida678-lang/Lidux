@@ -1,44 +1,54 @@
+* {
+  box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
   margin: 0;
-  background-color: #f4f4f4;
-  color: #222222;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #2b2b2b;
+  background: #f3effa;
 }
 
 header {
-  background-color: #4b2e83;
-  color: white;
-  padding: 20px;
+  padding: 25px 20px;
   text-align: center;
+  color: #ffffff;
+  background: #4b2e83;
 }
 
 header h1 {
+  margin: 0 0 8px;
+}
+
+header p {
   margin: 0;
+  opacity: 0.9;
 }
 
 /* ---------- Abas ---------- */
 .aba-radio {
   position: absolute;
   opacity: 0;
+  pointer-events: none;
 }
 
 nav {
-  background-color: #333333;
-  text-align: center;
   padding: 10px;
+  text-align: center;
+  background: #333333;
 }
 
 nav label {
   display: inline-block;
-  color: white;
   padding: 10px 18px;
   margin: 0 4px;
   border-radius: 4px;
+  color: #ffffff;
   cursor: pointer;
 }
 
 nav label:hover {
-  background-color: #555555;
+  background: #555555;
 }
 
 .painel {
@@ -56,7 +66,7 @@ nav label:hover {
 #aba2:checked ~ nav label[for="aba2"],
 #aba3:checked ~ nav label[for="aba3"],
 #aba4:checked ~ nav label[for="aba4"] {
-  background-color: #4b2e83;
+  background: #4b2e83;
 }
 
 /* ---------- Conteúdo ---------- */
@@ -70,102 +80,180 @@ h2 {
   color: #4b2e83;
 }
 
+h3 {
+  color: #4b2e83;
+}
+
 .filtros {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
   margin-bottom: 20px;
 }
 
-input, select, textarea {
-  padding: 8px;
+.filtros input {
+  flex: 1;
+  min-width: 200px;
+}
+
+input,
+select,
+textarea {
+  padding: 10px;
   border: 1px solid #aaaaaa;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 16px;
+  font-family: inherit;
 }
 
 .card {
-  background-color: white;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-  padding: 15px;
   margin-bottom: 15px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 .card h3 {
   margin-top: 0;
 }
 
+.card img {
+  max-width: 200px;
+  border-radius: 8px;
+}
+
 .categoria {
-  background-color: #e0d7f5;
-  padding: 3px 8px;
-  border-radius: 4px;
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  color: #4b2e83;
+  background: #e0d7f5;
   font-size: 14px;
-}
-
-.botao {
-  background-color: #4b2e83;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.botao:hover {
-  background-color: #6a45b3;
-}
-
-.apagar {
-  background-color: #c0392b;
-}
-
-.apagar:hover {
-  background-color: #e74c3c;
-}
-
-/* ---------- Formulários ---------- */
-form label {
-  display: block;
-  margin-bottom: 15px;
   font-weight: bold;
 }
 
-form input, form select, form textarea {
-  display: block;
+.botao,
+.card .botao {
+  padding: 9px 16px;
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #4b2e83;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.botao:hover,
+.card .botao:hover {
+  background: #6a45b3;
+}
+
+.card .botao {
+  margin-right: 8px;
+}
+
+.apagar,
+.card .botao.apagar {
+  background: #c0392b;
+}
+
+.apagar:hover,
+.card .botao.apagar:hover {
+  background: #e74c3c;
+}
+
+/* ---------- Formulários ---------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.campo label {
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
   width: 100%;
-  margin-top: 5px;
-  box-sizing: border-box;
+}
+
+.campo textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.campos-lado-a-lado {
+  display: flex;
+  gap: 15px;
+}
+
+.campos-lado-a-lado .campo {
+  flex: 1;
+}
+
+.botoes-cadastro {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.botoes-cadastro button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  background: #4b2e83;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.botoes-cadastro button:hover {
+  background: #6a45b3;
+}
+
+#btnCancelar {
+  background: #777777;
+}
+
+#btnCancelar:hover {
+  background: #555555;
 }
 
 #mensagem {
+  min-height: 20px;
   margin-top: 15px;
   font-weight: bold;
 }
 
 /* ---------- Suporte ---------- */
 details {
-  background-color: white;
-  border: 1px solid #cccccc;
-  border-radius: 8px;
-  padding: 12px 15px;
   margin-bottom: 10px;
+  padding: 12px 15px;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 8px;
 }
 
 summary {
-  cursor: pointer;
   font-weight: bold;
+  cursor: pointer;
 }
 
 footer {
-  background-color: #333333;
-  color: white;
-  text-align: center;
   padding: 15px;
+  text-align: center;
+  color: #ffffff;
+  background: #333333;
 }
 
-button{
-  font-family: Arial, sans-serif;
-  margin: 0;
-  background-color: #f4f4f4;
-  color: #222222;
-
+@media (max-width: 600px) {
+  .campos-lado-a-lado {
+    flex-direction: column;
+    gap: 0;
+  }
 }

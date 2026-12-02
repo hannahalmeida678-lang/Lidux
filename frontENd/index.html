@@ -1,24 +1,18 @@
-
-
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lidux</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 
   <!-- Botões escondidos que controlam as abas -->
   <input type="radio" name="aba" id="aba1" class="aba-radio" checked>
   <input type="radio" name="aba" id="aba2" class="aba-radio">
   <input type="radio" name="aba" id="aba3" class="aba-radio">
   <input type="radio" name="aba" id="aba4" class="aba-radio">
-  
-
 
   <header>
     <h1>Lidux</h1>
@@ -39,11 +33,15 @@
       <h2>Recomendações</h2>
 
       <div class="filtros">
-        <input type="text" placeholder="Buscar site">
-        <select>
+        <input type="text" id="busca" placeholder="Buscar site">
+        <select id="filtroCategoria">
           <option value="">Todas as categorias</option>
-          <option>Desenvolvimento de Sistemas</option>
-          <option>Eletroeletrônica</option>
+          <option value="Matemática">Matemática</option>
+          <option value="Português">Português</option>
+          <option value="Ciências">Ciências</option>
+          <option value="História">História</option>
+          <option value="Geografia">Geografia</option>
+          <option value="Outros">Outros</option>
         </select>
       </div>
 
@@ -57,9 +55,7 @@
         <p><span class="categoria">Eletroeletrônica</span></p>
         <p>Simulador 3D interativo: você ajusta tensão, frequência e carga e vê velocidade, escorregamento e corrente do motor.</p>
         <p><strong>Como engaja:</strong> Simulador interativo</p>
-        <p><a href="https://curvostudio.com/pt-br/simulator/motor-inducao-trifasico" target="_blank">Visitar site</a></p>
-        <button class="botao" type="button">Editar</button>
-        <button class="botao apagar" type="button">Apagar</button>
+        <p><a href="https://curvostudio.com/pt-br/simulator/motor-inducao-trifasico" target="_blank" rel="noopener noreferrer">Visitar site</a></p>
       </div>
 
       <div class="card">
@@ -67,9 +63,7 @@
         <p><span class="categoria">Eletroeletrônica</span></p>
         <p>Simuladores gratuitos no navegador: PWM, código de cores de resistores, Lei de Ohm, divisor de tensão e resistor para LED.</p>
         <p><strong>Como engaja:</strong> Simulador interativo</p>
-        <p><a href="https://www.cubit.com.br/simuladores/" target="_blank">Visitar site</a></p>
-        <button class="botao" type="button">Editar</button>
-        <button class="botao apagar" type="button">Apagar</button>
+        <p><a href="https://www.cubit.com.br/simuladores/" target="_blank" rel="noopener noreferrer">Visitar site</a></p>
       </div>
 
       <div class="card">
@@ -77,9 +71,7 @@
         <p><span class="categoria">Desenvolvimento de Sistemas</span></p>
         <p>Plataforma gratuita e em português para aprender HTML, CSS e JavaScript do zero, com trilhas curtas e desafios de código.</p>
         <p><strong>Como engaja:</strong> XP, níveis, vidas, boss fights, ranking e missão diária</p>
-        <p><a href="https://codetrail.net/" target="_blank">Visitar site</a></p>
-        <button class="botao" type="button">Editar</button>
-        <button class="botao apagar" type="button">Apagar</button>
+        <p><a href="https://codetrail.net/" target="_blank" rel="noopener noreferrer">Visitar site</a></p>
       </div>
 
       <div class="card">
@@ -87,9 +79,7 @@
         <p><span class="categoria">Desenvolvimento de Sistemas</span></p>
         <p>Jogos para aprender a programar, do site Ensino Social.</p>
         <p><strong>Como engaja:</strong> Jogos educativos</p>
-        <p><a href="https://games.ensinosocial.com.br/programar/" target="_blank">Visitar site</a></p>
-        <button class="botao" type="button">Editar</button>
-        <button class="botao apagar" type="button">Apagar</button>
+        <p><a href="https://games.ensinosocial.com.br/programar/" target="_blank" rel="noopener noreferrer">Visitar site</a></p>
       </div>
 
       <div class="card">
@@ -97,61 +87,80 @@
         <p><span class="categoria">Desenvolvimento de Sistemas</span></p>
         <p>Missões curtas de programação dentro de uma vitrine de jogos: HTML/CSS, JavaScript, Python, SQL, Git, PHP/API e lógica.</p>
         <p><strong>Como engaja:</strong> Missões e ranking</p>
-        <p><a href="https://minike.com.br/games/" target="_blank">Visitar site</a></p>
-        <button class="botao" type="button">Editar</button>
-        <button class="botao apagar" type="button">Apagar</button>
+        <p><a href="https://minike.com.br/games/" target="_blank" rel="noopener noreferrer">Visitar site</a></p>
       </div>
     </section>
 
-    <!-- ABA 2: CADASTRAR (formulário do colega, com os mesmos ids) -->
+    <!-- ABA 2: CADASTRAR -->
     <section id="cadastro" class="painel">
-      <h2>Cadastrar</h2>
-      <p>Cadastre um novo jogo educativo!</p>
+      <h2>Cadastrar jogo</h2>
+      <p>Preencha as informações abaixo para adicionar ou editar um jogo.</p>
 
       <form id="formJogo">
-
         <input type="hidden" id="jogoId">
 
-        <label>Nome do jogo:
-          <input type="text" id="nome" required>
-        </label>
+        <div class="campo">
+          <label for="nome">Nome do jogo:</label>
+          <input type="text" id="nome" placeholder="Digite o nome do jogo" required>
+        </div>
 
-        <label>Descrição:
-          <textarea id="descricao" required></textarea>
-        </label>
+        <div class="campo">
+          <label for="descricao">Descrição:</label>
+          <textarea id="descricao" placeholder="Descreva o jogo" required></textarea>
+        </div>
 
-        
+        <div class="campo">
+          <label for="categoria">Categoria:</label>
+          <select id="categoria" required>
+            <option value="">Selecione uma categoria</option>
+            <option value="Matemática">Matemática</option>
+            <option value="Português">Português</option>
+            <option value="Ciências">Ciências</option>
+            <option value="História">História</option>
+            <option value="Geografia">Geografia</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </div>
 
-        <label>Idade mínima:
-          <input type="number" id="idadeMinima" min="6" max="12" required>
-        </label>
+        <div class="campos-lado-a-lado">
+          <div class="campo">
+            <label for="idadeMinima">Idade mínima:</label>
+            <input type="number" id="idadeMinima" min="6" max="100" required>
+          </div>
 
-        <label>Idade máxima:
-          <input type="number" id="idadeMaxima" min="6" max="100" required>
-        </label>
+          <div class="campo">
+            <label for="idadeMaxima">Idade máxima:</label>
+            <input type="number" id="idadeMaxima" min="6" max="100" required>
+          </div>
+        </div>
 
-        <label>Dificuldade:
+        <div class="campo">
+          <label for="dificuldade">Dificuldade:</label>
           <select id="dificuldade" required>
-            <option value="">Selecione</option>
+            <option value="">Selecione a dificuldade</option>
             <option value="Fácil">Fácil</option>
             <option value="Médio">Médio</option>
             <option value="Difícil">Difícil</option>
           </select>
-        </label>
+        </div>
 
-        <label>Link da imagem:
-          <input type="url" id="imagem" placeholder="https://...">
-        </label>
+        <div class="campo">
+          <label for="imagem">Imagem do jogo (URL):</label>
+          <input type="url" id="imagem" placeholder="https://exemplo.com/imagem.jpg">
+        </div>
 
-        <label>Link do jogo:
-          <input type="url" id="link" placeholder="https://..." required>
-        </label>
+        <div class="campo">
+          <label for="link">Link do jogo:</label>
+          <input type="url" id="link" placeholder="https://exemplo.com" required>
+        </div>
 
-        <button class="botao" type="submit" id="btnSalvar">Cadastrar jogo</button>
-        <button class="botao apagar" type="button" id="btnCancelar" hidden>Cancelar edição</button>
+        <div class="botoes-cadastro">
+          <button type="submit" id="btnSalvar">Cadastrar jogo</button>
+          <button type="button" id="btnCancelar" hidden>Cancelar edição</button>
+        </div>
+
+        <p id="mensagem" role="status"></p>
       </form>
-
-      <div id="mensagem"></div>
     </section>
 
     <!-- ABA 3: SUGESTÕES -->
@@ -160,24 +169,28 @@
       <p>Conhece um site brasileiro de Desenvolvimento de Sistemas ou Eletroeletrônica que usa gamificação? Sugira aqui.</p>
 
       <form>
-        <label>Nome do site
-          <input type="text" required>
-        </label>
+        <div class="campo">
+          <label for="sugestaoNome">Nome do site</label>
+          <input type="text" id="sugestaoNome" required>
+        </div>
 
-        <label>Link
-          <input type="url" placeholder="https://" required>
-        </label>
+        <div class="campo">
+          <label for="sugestaoLink">Link</label>
+          <input type="url" id="sugestaoLink" placeholder="https://" required>
+        </div>
 
-        <label>Categoria
-          <select required>
+        <div class="campo">
+          <label for="sugestaoCategoria">Categoria</label>
+          <select id="sugestaoCategoria" required>
             <option value="">Escolha</option>
             <option>Desenvolvimento de Sistemas</option>
             <option>Eletroeletrônica</option>
           </select>
-        </label>
+        </div>
 
-        <label>Como o site engaja
-          <select required>
+        <div class="campo">
+          <label for="sugestaoEngaja">Como o site engaja</label>
+          <select id="sugestaoEngaja" required>
             <option value="">Escolha</option>
             <option>Simulador interativo</option>
             <option>XP e níveis</option>
@@ -187,11 +200,12 @@
             <option>Trilhas</option>
             <option>Outro</option>
           </select>
-        </label>
+        </div>
 
-        <label>Por que você recomenda?
-          <textarea rows="3" required></textarea>
-        </label>
+        <div class="campo">
+          <label for="sugestaoMotivo">Por que você recomenda?</label>
+          <textarea id="sugestaoMotivo" rows="3" required></textarea>
+        </div>
 
         <button class="botao" type="submit">Enviar sugestão</button>
       </form>
@@ -210,12 +224,12 @@
 
       <details>
         <summary>Como cadastrar um site?</summary>
-        <p>Abra a aba Cadastrar, preencha os campos e clique no botão de cadastro.</p>
+        <p>Abra a aba Cadastrar, preencha os campos e clique em "Cadastrar jogo".</p>
       </details>
 
       <details>
-        <summary>Como sugerir um site?</summary>
-        <p>Abra a aba Sugestões, informe o nome e o link do site e explique por que você o recomenda.</p>
+        <summary>Onde vejo os sites já cadastrados?</summary>
+        <p>Na aba Recomendações, na seção "Cadastrados no sistema". Os sites indicados pela equipe aparecem logo abaixo.</p>
       </details>
 
       <details>
@@ -226,27 +240,31 @@
       <h3>Fale com a gente</h3>
 
       <form>
-        <label>Seu nome
-          <input type="text" required>
-        </label>
+        <div class="campo">
+          <label for="contatoNome">Seu nome</label>
+          <input type="text" id="contatoNome" required>
+        </div>
 
-        <label>Seu e-mail
-          <input type="email" required>
-        </label>
+        <div class="campo">
+          <label for="contatoEmail">Seu e-mail</label>
+          <input type="email" id="contatoEmail" required>
+        </div>
 
-        <label>Assunto
-          <select required>
+        <div class="campo">
+          <label for="contatoAssunto">Assunto</label>
+          <select id="contatoAssunto" required>
             <option value="">Escolha</option>
             <option>Dúvida</option>
             <option>Link com problema</option>
             <option>Erro no site</option>
             <option>Outro</option>
           </select>
-        </label>
+        </div>
 
-        <label>Mensagem
-          <textarea rows="4" required></textarea>
-        </label>
+        <div class="campo">
+          <label for="contatoMensagem">Mensagem</label>
+          <textarea id="contatoMensagem" rows="4" required></textarea>
+        </div>
 
         <button class="botao" type="submit">Enviar mensagem</button>
       </form>
@@ -258,6 +276,6 @@
     <p>Lidux · Projeto Integrador · Técnico em Desenvolvimento de Sistemas</p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="Script.js"></script>
 </body>
 </html>
